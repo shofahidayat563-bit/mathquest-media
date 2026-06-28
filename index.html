@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quest: Media Pembelajaran Matematika</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #13c1ac;
+            --background: #f0f4f8;
+            --text: #2d3748;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --accent: #ff9f43;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* HALAMAN DEPAN / START SCREEN */
+        .welcome-badge {
+            background-color: #eef2f7;
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-weight: 800;
+        }
+
+        .main-title span {
+            color: var(--secondary);
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        .materi-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .materi-card {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+
+        .materi-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .materi-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+
+        .materi-title {
+            font-weight: bold;
+            font-size: 0.95em;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .materi-desc {
+            font-size: 0.8em;
+            color: #718096;
+            line-height: 1.4;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), #3b5984);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.3);
+            transition: all 0.3s ease;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(74, 111, 165, 0.4);
+        }
+
+        /* Halaman Game & Statistik */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            background-color: #edf2f7;
+            padding: 12px 20px;
+            border-radius: 10px;
+        }
+
+        .question-box {
+            font-size: 1.3em;
+            margin: 25px 0;
+            padding: 25px;
+            background-color: #f8fafc;
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            font-size: 0.95em;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .option-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            height: 25px;
+        }
+
+        .correct { color: var(--success); }
+        .wrong { color: var(--error); }
+
+        .hidden { display: none; }
+
+        .restart-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .restart-btn:hover {
+            background-color: #0fa592;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="start-screen">
+        <div class="welcome-badge">🚀 Media Pembelajaran Digital</div>
+        <h1 class="main-title">Math<span>Quest</span> 📐</h1>
+        <p class="subtitle">Petualangan interaktif menguji konsep matematika dengan cara yang seru dan menyenangkan! 🎉</p>
+        
+        <div class="materi-container">
+            <div class="materi-card">
+                <div class="materi-icon">🔢</div>
+                <div class="materi-title">Bilangan Bulat</div>
+                <div class="materi-desc">Operasi hitung campuran dan penalaran masalah cerita nyata.</div>
+            </div>
+            <div class="materi-card">
+                <div class="materi-icon">⚖️</div>
+                <div class="materi-title">Materi SPLDV</div>
+                <div class="materi-desc">Mencari nilai variabel tersembunyi lewat metode eliminasi & substitusi.</div>
+            </div>
+        </div>
+
+        <button class="cta-button" onclick="startGame()">🎮 Mulai Petualangan</button>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <div class="stats-container">
+            <div>📋 Soal: <span id="question-number">1</span>/10</div>
+            <div>⭐ Skor: <span id="score">0</span></div>
+        </div>
+
+        <div class="question-box" id="question-text">
+            🔄 Loading soal...
+        </div>
+
+        <div class="options-container" id="options-box">
+            </div>
+
+        <div id="feedback" class="feedback"></div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <h1>Hasil Pencarianmu! 🏆🎉</h1>
+        <p class="subtitle">Permainan Selesai, kamu luar biasa! 🙌</p>
+        <div class="question-box" style="text-align: center; border-left: none; border-top: 5px solid var(--primary);">
+            <p style="margin-top: 0;">✨ Skor Akhir Kamu: ✨</p>
+            <h2 id="final-score" style="font-size: 3.5em; color: var(--primary); margin: 10px 0;">0</h2>
+            <p id="evaluation-text" style="font-weight: 600; white-space: pre-line; color: #4a5568;"></p>
+        </div>
+        <button class="restart-btn" onclick="resetGame()">🔄 Main Lagi</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "🧮 Hasil dari -12 + 7 - (-5) adalah...",
+            options: ["A. 0", "B. 2", "C. -10", "D. 10"],
+            answer: "A. 0"
+        },
+        {
+            question: "📝 Dalam sebuah ujian, jawaban benar diberi skor 4, salah -2, dan tidak dijawab -1. Dari 40 soal, Budi menjawab benar 30 soal dan salah 6 soal. Skor yang diperoleh Budi adalah...",
+            options: ["A. 104", "B. 102", "C. 108", "D. 98"],
+            answer: "A. 104"
+        },
+        {
+            question: "🌡️ Suhu di dalam lemari es mula-mula adalah -4°C. Pada saat listrik padam, suhu naik 3°C setiap 5 menit. Setelah listrik padam selama 20 menit, suhu di dalam lemari es menjadi...",
+            options: ["A. 8°C", "B. 12°C", "C. 16°C", "D. 4°C"],
+            answer: "A. 8°C"
+        },
+        {
+            question: "🧮 Hasil dari -5 x 6 + (-18) : 3 adalah...",
+            options: ["A. -36", "B. -24", "C. -16", "D. -12"],
+            answer: "A. -36"
+        },
+        {
+            question: "🌊 Seorang penyelam berada di kedalaman 15 meter di bawah permukaan laut. Kemudian ia menyelam lagi sejauh 7 meter, lalu naik kembali sejauh 5 meter. Posisi penyelam sekarang berada pada kedalaman...",
+            options: ["A. 17 meter", "B. 27 meter", "C. 13 meter", "D. 22 meter"],
+            answer: "A. 17 meter"
+        },
+        {
+            question: "⚖️ Jika x + y = 10 dan x - y = 4, maka nilai dari x dan y berturut-turut adalah...",
+            options: ["A. x = 7, y = 3", "B. x = 6, y = 4", "C. x = 8, y = 2", "D. x = 5, y = 5"],
+            answer: "A. x = 7, y = 3"
+        },
+        {
+            question: "🔍 Nilai y yang memenuhi sistem persamaan: 2x + y = 11 dan x + y = 7 adalah...",
+            options: ["A. 3", "B. 4", "C. 5", "D. 2"],
+            answer: "A. 3"
+        },
+        {
+            question: "🛍️ Harga 2 buku dan 3 pensil adalah Rp 12.000. Sedangkan harga 1 buku dan 2 pensil adalah Rp 7.000. Harga 1 buah buku adalah...",
+            options: ["A. Rp 3.000", "B. Rp 2.500", "C. Rp 4.000", "D. Rp 2.000"],
+            answer: "A. Rp 3.000"
+        },
+        {
+            question: "📌 Himpunan penyelesaian dari sistem persamaan x - 2y = 5 dan x + y = 11 adalah...",
+            options: ["A. (9, 2)", "B. (7, 4)", "C. (8, 3)", "D. (10, 1)"],
+            answer: "A. (9, 2)"
+        },
+        {
+            question: "📐 Keliling sebuah persegi panjang adalah 44 cm. Jika lebarnya 6 cm lebih pendek dari panjangnya, maka luas persegi panjang tersebut adalah...",
+            options: ["A. 112 cm²", "B. 120 cm²", "C. 140 cm²", "D. 96 cm²"],
+            answer: "A. 112 cm²"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const startScreen = document.getElementById('start-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const questionText = document.getElementById('question-text');
+    const optionsBox = document.getElementById('options-box');
+    const feedbackText = document.getElementById('feedback');
+    const scoreDisplay = document.getElementById('score');
+    const qNumDisplay = document.getElementById('question-number');
+
+    function startGame() {
+        startScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        feedbackText.textContent = "";
+        feedbackText.className = "feedback";
+
+        let currentQuestion = questions[currentQuestionIndex];
+        qNumDisplay.textContent = currentQuestionIndex + 1;
+        questionText.textContent = currentQuestion.question;
+
+        optionsBox.innerHTML = "";
+
+        currentQuestion.options.forEach(option => {
+            const button = document.createElement('button');
+            button.className = "option-btn";
+            button.textContent = option;
+            button.onclick = () => checkAnswer(option);
+            optionsBox.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selectedOption) {
+        let correctAnswer = questions[currentQuestionIndex].answer;
+        
+        const buttons = optionsBox.getElementsByTagName('button');
+        for (let btn of buttons) {
+            btn.disabled = true;
+            if(btn.textContent === correctAnswer) {
+                btn.style.backgroundColor = "var(--success)";
+                btn.style.color = "white";
+                btn.style.borderColor = "var(--success)";
+            }
+        }
+
+        if (selectedOption === correctAnswer) {
+            score += 10; 
+            scoreDisplay.textContent = score;
+            feedbackText.textContent = "Keren! Jawabanmu Benar ✨🤩";
+            feedbackText.className = "feedback correct";
+        } else {
+            feedbackText.textContent = `Kurang tepat 😢, yang benar adalah ${correctAnswer}`;
+            feedbackText.className = "feedback wrong";
+        }
+
+        setTimeout(() => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                endGame();
+            }
+        }, 2000);
+    }
+
+    function endGame() {
+        gameScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        document.getElementById('final-score').textContent = score;
+
+        let evalText = "";
+        if (score >= 80) {
+            evalText = "Kategori: High 🌟\nLuar biasa! Pemahaman konsepmu sudah sangat matang. Pertahankan! 🔥";
+        } else if (score >= 50) {
+            evalText = "Kategori: Medium 👍\nBagus! Kamu sudah memahami dasar-dasarnya, yuk tingkatkan lagi latihanmu! 💪";
+        } else {
+            evalText = "Kategori: Low 📚\nJangan berkecil hati. Mari pelajari kembali konsepnya dan coba lagi! Semangat! ❤️";
+        }
+        document.getElementById('evaluation-text').innerText = evalText;
+    }
+
+    function resetGame() {
+        currentQuestionIndex = 0;
+        score = 0;
+        scoreDisplay.textContent = score;
+        resultScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
